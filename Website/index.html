@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Laksha</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fffdf9;
+      --card: #ffffff;
+      --accent: #ff6f6f;
+      --text: #2e2e2e;
+      --muted: #8b8b8b;
+      --soft: #f4f4f4;
+      --radius: 18px;
+      --shadow-soft: 0 12px 28px rgba(0,0,0,0.08);
+      --shadow-hover: 0 18px 45px rgba(0,0,0,0.12);
+    }
+
+    *{ box-sizing:border-box }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: Inter, system-ui, sans-serif;
+      background: radial-gradient(1200px 800px at 20% 10%, #fff3f3 0%, transparent 35%),
+                  radial-gradient(1000px 700px at 80% 90%, #fff7e8 0%, transparent 40%),
+                  var(--bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      color:var(--text);
+    }
+
+    .card{
+      max-width:420px;
+      width:100%;
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:34px 30px;
+      box-shadow: var(--shadow-soft);
+      text-align:center;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .card:hover{
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    h1{
+      margin:0;
+      font-family:"Playfair Display", serif;
+      font-size:28px;
+      color:var(--accent);
+      transition: color .2s ease;
+    }
+
+    .card:hover h1{
+      color:#ff5a5a;
+    }
+
+    .subtitle{
+      margin-top:8px;
+      font-size:13px;
+      color:var(--muted);
+      font-style:italic;
+    }
+
+    .content{
+      margin-top:28px;
+    }
+
+    .message{
+      font-size:16px;
+      line-height:1.65;
+      margin:0 0 14px 0;
+      min-height:56px;
+      transition:opacity .25s ease;
+    }
+
+    .quote{
+      font-size:14px;
+      color:#6f6f6f;
+      margin-bottom:26px;
+      display:block;
+    }
+
+    .controls{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+    }
+
+    .btn{
+      border:none;
+      border-radius:999px;
+      padding:11px 20px;
+      font-size:14px;
+      font-weight:500;
+      cursor:pointer;
+      transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+
+    .btn.primary{
+      background:linear-gradient(180deg,#ff7f7f,#ff5a5a);
+      color:#fff;
+      box-shadow: 0 6px 16px rgba(255,95,95,0.25);
+    }
+
+    .btn.primary:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(255,95,95,0.35);
+      opacity:.95;
+    }
+
+    .btn.secondary{
+      background: var(--soft);
+      color:#555;
+    }
+
+    .btn.secondary:hover{
+      transform: translateY(-1px);
+      background:#ececec;
+    }
+
+    .meta{
+      margin-top:22px;
+      font-size:12px;
+      color:#aaa;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Hey Laksha</h1>
+  <div class="subtitle">Hope this helps you.</div>
+
+  <div class="content">
+    <p id="compliment" class="message"></p>
+    <em id="quote" class="quote"></em>
+
+    <div class="controls">
+      <button id="nextBtn" class="btn primary">Another one</button>
+      <button id="surpriseBtn" class="btn secondary">Surprise me</button>
+    </div>
+
+    <div class="meta">Someone’s rooting for you</div>
+  </div>
+</div>
+
+<script>
+  const compliments = [
+    "Hey Laksha, just a reminder that you’re doing better than you think.",
+    "You’re genuinely easy to talk to — that’s not common.",
+    "You handle things with more strength than you give yourself credit for.",
+    "You have a way of staying kind even when things aren’t great.",
+    "People feel comfortable around you, and that says a lot.",
+    "You don’t try too hard — and that’s actually one of your best traits.",
+    "You’re allowed to have off days. They don’t define you.",
+    "You’re quietly dependable, and that matters more than you know.",
+    "You’ve made it through more than you realize.",
+    "You don’t give yourself enough credit."
+  ];
+
+  const quotes = [
+    "Take today as it comes.",
+    "It’s okay if all you did today was get through it.",
+    "Small progress still counts.",
+    "You don’t have to solve everything at once.",
+    "Resting is part of moving forward.",
+    "You’re allowed to go at your own pace.",
+    "One step is enough for today.",
+    "Progress isn’t always visible.",
+    "You’re still moving forward.",
+    "This phase won’t last forever."
+  ];
+
+  const complimentEl = document.getElementById('compliment');
+  const quoteEl = document.getElementById('quote');
+  const nextBtn = document.getElementById('nextBtn');
+  const surpriseBtn = document.getElementById('surpriseBtn');
+
+  let index = parseInt(localStorage.getItem('lakshaIndex') || '0', 10);
+  index = (index + 1) % Math.max(compliments.length, quotes.length);
+
+  function render(i){
+    complimentEl.style.opacity = 0;
+    quoteEl.style.opacity = 0;
+
+    setTimeout(()=>{
+      complimentEl.textContent = compliments[i % compliments.length];
+      quoteEl.textContent = quotes[i % quotes.length];
+      complimentEl.style.opacity = 1;
+      quoteEl.style.opacity = 1;
+    }, 120);
+
+    localStorage.setItem('lakshaIndex', i);
+  }
+
+  render(index);
+
+  nextBtn.onclick = () => {
+    index = (index + 1) % Math.max(compliments.length, quotes.length);
+    render(index);
+  };
+
+  surpriseBtn.onclick = () => {
+    index = Math.floor(Math.random() * Math.max(compliments.length, quotes.length));
+    render(index);
+  };
+</script>
+
+</body>
+</html>
